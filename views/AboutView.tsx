@@ -60,14 +60,7 @@ function AboutContent() {
         <Fact label={t("labels.name")}>{site.name}</Fact>
         <Fact label={t("labels.age")}>{age}</Fact>
         <Fact label={t("labels.city")}>
-          <a
-            href={site.location.mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-brand"
-          >
-            {site.location.city}, {site.location.country}
-          </a>
+          {site.location.city}, {site.location.country}
         </Fact>
         <Fact label={t("labels.languages")}>{t("languages")}</Fact>
       </div>

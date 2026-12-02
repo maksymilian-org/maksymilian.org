@@ -2,7 +2,6 @@ import Github from "./icons/Github";
 import LinkedIn from "./icons/LinkedIn";
 import Messenger from "./icons/Messenger";
 import WhatsApp from "./icons/WhatsApp";
-import GoogleMaps from "./icons/GoogleMaps";
 import { site } from "@/content/site";
 
 const links = [
@@ -10,7 +9,6 @@ const links = [
   { href: site.social.linkedin, label: "LinkedIn", Icon: LinkedIn },
   { href: site.social.messenger, label: "Messenger", Icon: Messenger },
   { href: site.whatsapp, label: "WhatsApp", Icon: WhatsApp },
-  { href: site.googleProfile, label: "Google Maps", Icon: GoogleMaps },
 ];
 
 export function Social({ className }: { className?: string }) {

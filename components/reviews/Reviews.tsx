@@ -1,7 +1,6 @@
-import { ArrowRight, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { useLocale, useTranslations } from "@/lib/i18n";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { site } from "@/content/site";
 import { reviews, reviewsSummary } from "@/content/reviews";
 import type { Locale } from "@/i18n/routing";
 
@@ -41,19 +40,7 @@ export function Reviews() {
 
   return (
     <Section className="bg-surface">
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-        <SectionHeading title={t("reviewsHeading")} lead={t("reviewsLead")} />
-        <a
-          href={site.reviewsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl border border-border bg-bg px-4 py-2.5 text-sm font-medium transition-colors hover:border-brand hover:text-brand"
-        >
-          <GoogleG className="h-4 w-4" />
-          {t("reviewsAllCta")}
-          <ArrowRight className="h-4 w-4" />
-        </a>
-      </div>
+      <SectionHeading title={t("reviewsHeading")} lead={t("reviewsLead")} />
 
       {reviewsSummary.count > 0 && (
         <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-border bg-bg px-4 py-2">

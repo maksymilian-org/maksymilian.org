@@ -8,15 +8,12 @@ export const site = {
   nip: "7133092677",
   vatId: "PL7133092677",
   whatsapp: "https://wa.me/48785120693",
-  reviewsUrl: "https://maps.app.goo.gl/Bje5WzEkJRge8LBV9",
-  googleProfile: "https://maps.app.goo.gl/Bje5WzEkJRge8LBV9",
+  // City only, on purpose: no map links, coordinates or Google profile URL.
   location: {
     city: "Lublin",
     country: "Poland",
     countryPl: "Polska",
     region: "Lubelskie",
-    geo: { lat: 51.2465, lng: 22.5684 },
-    mapUrl: "https://www.google.com/maps?q=Lublin,Poland",
   },
   social: {
     github: "https://github.com/maksymilian-org",

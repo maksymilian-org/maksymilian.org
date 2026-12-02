@@ -145,11 +145,6 @@ export function localBusinessSchema(description: string) {
       addressRegion: site.location.region,
       addressCountry: "PL",
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: site.location.geo.lat,
-      longitude: site.location.geo.lng,
-    },
     sameAs: [site.social.github, site.social.linkedin],
   };
 }
