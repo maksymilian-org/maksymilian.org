@@ -6,7 +6,11 @@ export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "ol"; items: string[] };
+  | { type: "ol"; items: string[] }
+  // Screenshots in device frames: several phones side by side or one wide screen.
+  | { type: "screens"; device: "phone" | "browser"; shots: { src: string; alt: string }[]; caption: string }
+  // Promo card of one of my products: store badges, website and case study.
+  | { type: "project"; id: string; text: string };
 
 export interface BlogPost {
   slug: string;
@@ -2099,6 +2103,135 @@ export const posts: BlogPost[] = [
       ],
     },
   },
+  {
+    slug: "aplikacja-mobilna-dla-strazy-pozarnej",
+    date: "2026-12-03",
+    related: ["ile-kosztuje-aplikacja-mobilna", "excel-przestal-wystarczac-czas-na-wlasny-system", "pwa-czy-aplikacja-mobilna"],
+    illustration: "mobile",
+    readingMinutes: 7,
+    tags: {
+      pl: ["Aplikacje mobilne", "Straż pożarna", "RespondGrid"],
+      en: ["Mobile apps", "Fire brigades", "RespondGrid"],
+    },
+    title: {
+      pl: "Aplikacja mobilna dla straży pożarnej: jakie funkcje są potrzebne?",
+      en: "Mobile app for fire brigades: which features matter?",
+    },
+    excerpt: {
+      pl: "Alarm na telefonie, lista jadących, dyspozycyjność, sprzęt i dokumentacja: co może robić aplikacja dla OSP i innych jednostek, na przykładzie RespondGrid.",
+      en: "Alerts on the phone, who is coming, availability, equipment and paperwork: what an app for a fire brigade can do, shown on the example of RespondGrid.",
+    },
+    body: {
+      pl: [
+        { type: "p", text: "W wielu jednostkach OSP alarm przychodzi SMS-em, dyspozycyjność ustala się na grupie w komunikatorze, a terminy badań i przeglądów sprzętu pilnuje jedna osoba z zeszytem. To działa, dopóki ta osoba pamięta i ma zasięg. Dobra aplikacja zbiera to wszystko w jednym miejscu. Opisuję, jakie funkcje może mieć, na przykładzie RespondGrid, czyli systemu dla straży pożarnych, który projektuję i rozwijam." },
+        { type: "h2", text: "Alarm na telefonie i odpowiedź jednym dotknięciem" },
+        { type: "p", text: "To najważniejsza funkcja. Ratownik dostaje powiadomienie z rodzajem zdarzenia i adresem, a potem odpowiada, czy jedzie i za ile minut będzie w remizie. Na Androidzie, po nadaniu uprawnień, alarm może zająć cały ekran, także zablokowanego telefonu. Na iPhonie przychodzi jako pilne powiadomienie z przyciskami odpowiedzi." },
+        { type: "p", text: "Alarm w RespondGrid może uruchomić uprawniona osoba z aplikacji lub panelu albo zewnętrzny system, który potrafi wysłać zgłoszenie przez internet. Powtórzone zgłoszenie tego samego zdarzenia jest rozpoznawane, więc jednostka nie dostaje dwóch alarmów." },
+        { type: "screens", device: "phone", shots: [
+          { src: "/projects/respondgrid-01-mobile.webp", alt: "RespondGrid na iPhonie: aktywny alarm z trasą i przyciskami odpowiedzi" },
+          { src: "/projects/respondgrid-03-mobile.webp", alt: "RespondGrid na iPhonie: lista ratowników dostępnych w tej chwili" },
+        ], caption: "Aktywny alarm i dyspozycyjność ratowników w RespondGrid (dane demonstracyjne)." },
+        { type: "h2", text: "Kto jedzie i czy skład jest kompletny" },
+        { type: "p", text: "W pierwszych minutach dowódca musi wiedzieć, czy ma kierowcę, dowódcę i ratowników z uprawnieniami. Aplikacja pokazuje to na żywo, w miarę jak spływają odpowiedzi. Te same dane mogą trafić na inne ekrany:" },
+        { type: "ul", items: [
+          "Tablica w remizie: adres, mapa, lista jadących i stan wozów w przeglądarce telewizora albo w aplikacji na tablecie",
+          "Tablet w wozie: trasa do zdarzenia i skład bez przepisywania adresu do nawigacji",
+          "Telefon ratownika: nawigacja i podgląd, kto jeszcze jedzie",
+        ] },
+        { type: "screens", device: "browser", shots: [
+          { src: "/projects/respondgrid-02-desktop.webp", alt: "RespondGrid: tablica w remizie z aktywnym alarmem, listą jadących i stanem wozów" },
+        ], caption: "Tablica w remizie podczas alarmu (dane demonstracyjne)." },
+        { type: "h2", text: "Dyspozycyjność na co dzień" },
+        { type: "p", text: "Równie ważne jest to, co dzieje się przed alarmem. Ratownicy zgłaszają nieobecności, także z wyprzedzeniem, a stan dostępności widać na bieżąco. Dowództwo wie więc, czy jednostka jest w stanie wyjechać. Dobrym uzupełnieniem jest test gotowości: wyraźnie oznaczone próbne powiadomienie, po którym widać, do kogo prawdziwy alarm by nie dotarł i dlaczego." },
+        { type: "h2", text: "Badania, uprawnienia i sprzęt pod kontrolą" },
+        { type: "ul", items: [
+          "Wykaz ratowników z uprawnieniami oraz terminami badań i szkoleń",
+          "Lista pojazdów i sprzętu z terminami przeglądów",
+          "Widoczne ostrzeżenia, gdy termin się zbliża albo minął",
+          "Eksport wykazu sprzętu do arkusza lub PDF",
+        ] },
+        { type: "screens", device: "phone", shots: [
+          { src: "/projects/respondgrid-04-mobile.webp", alt: "RespondGrid na iPhonie: pojazdy i sprzęt z terminami przeglądów" },
+          { src: "/projects/respondgrid-05-mobile.webp", alt: "RespondGrid na iPhonie: mapa jednostek straży pożarnej" },
+        ], caption: "Sprzęt z terminami przeglądów i mapa jednostek (dane demonstracyjne)." },
+        { type: "h2", text: "Mniej papierów po wyjeździe" },
+        { type: "p", text: "System wie już, kto pojechał, którym wozem i o której godzinie. Może więc sam ułożyć z tego kartę zdarzenia, historię wyjazdów i statystyki, a człowiek tylko sprawdza i uzupełnia. Do tego dochodzi tablica ogłoszeń, dzięki której informacje o zbiórkach i szkoleniach nie giną w rozmowach na czacie." },
+        { type: "project", id: "respondgrid", text: "RespondGrid łączy alarmowanie z codzienną pracą jednostki: składem, uprawnieniami, sprzętem i dokumentacją. Na stronie jest konto pokazowe: panel jednostki na wymyślonych danych, w którym można swobodnie klikać." },
+        { type: "h2", text: "O czym pamiętać, wybierając aplikację" },
+        { type: "ul", items: [
+          "Aplikacja uzupełnia syrenę i oficjalne systemy dysponowania, ale ich nie zastępuje. Powiadomienie zależy od sieci i ustawień telefonu, więc nikt nie zagwarantuje, że zawsze dotrze",
+          "Powinna pomagać w ustawieniu telefonu, bo to oszczędzanie baterii i brak zgód najczęściej psują powiadomienia",
+          "Dane ratowników, zwłaszcza o badaniach i położeniu, wymagają jasnych zgód i ograniczonego dostępu",
+          "Musi być prosta. Korzysta z niej i osiemnastolatek, i strażak po sześćdziesiątce, często w pośpiechu",
+        ] },
+        { type: "h2", text: "Gotowy system czy aplikacja na zamówienie?" },
+        { type: "p", text: "Pojedynczej jednostce niemal zawsze bardziej opłaca się gotowy system: działa od razu, a koszt utrzymania rozkłada się na wielu użytkowników. Aplikacja na zamówienie ma sens, gdy organizacja ma nietypowe procedury, musi połączyć się z własnymi systemami albo potrzebuje pełnej kontroli nad danymi. Dotyczy to na przykład zakładowych służb ratowniczych, grup poszukiwawczych czy większych związków jednostek." },
+        { type: "h2", text: "Te same rozwiązania przydają się w firmach" },
+        { type: "p", text: "Alarm, potwierdzenie, lista dostępnych osób, mapa i terminy przeglądów to potrzeby nie tylko straży. Podobną aplikację można zbudować dla:" },
+        { type: "ul", items: [
+          "Serwisu i pogotowia technicznego: zgłoszenie trafia do najbliższego wolnego technika",
+          "Utrzymania ruchu w zakładzie: awaria maszyny od razu na telefonie dyżurnego",
+          "Firm ochroniarskich: wezwanie patrolu z potwierdzeniem i czasem dojazdu",
+          "Firm z flotą i sprzętem: przeglądy, uprawnienia pracowników i historia użycia w jednym miejscu",
+        ] },
+        { type: "p", text: "Za RespondGrid odpowiadam w całości: projekt, portal, aplikacje na iOS i Androida, serwer i publikacja w sklepach. Jeśli potrzebujesz podobnego systemu dla swojej organizacji lub firmy, opisz go w formularzu wyceny. Podpowiem, od czego zacząć i co zostawić na później." },
+      ],
+      en: [
+        { type: "p", text: "In many volunteer fire brigades the call-out arrives by text message, availability is settled in a group chat, and one person with a notebook keeps track of medical checks and equipment inspections. It works as long as that person remembers and has coverage. A good app brings all of this into one place. Here is what it can do, shown on the example of RespondGrid, a system for fire brigades that I design and develop." },
+        { type: "h2", text: "An alert on the phone, answered with one tap" },
+        { type: "p", text: "This is the most important feature. The firefighter gets a notification with the type of incident and the address, then answers whether they are coming and how many minutes they need to reach the station. On Android, once the permissions are granted, the alert can take over the whole screen, even on a locked phone. On iPhone it arrives as an urgent notification with answer buttons." },
+        { type: "p", text: "In RespondGrid an alert can be raised by an authorised person in the app or the web panel, or by an external system able to send a report over the internet. A repeated report of the same incident is recognised, so the brigade does not get two alerts." },
+        { type: "screens", device: "phone", shots: [
+          { src: "/projects/respondgrid-01-mobile.webp", alt: "RespondGrid on iPhone: an active alert with the route and answer buttons" },
+          { src: "/projects/respondgrid-03-mobile.webp", alt: "RespondGrid on iPhone: the list of firefighters available right now" },
+        ], caption: "An active alert and crew availability in RespondGrid (demo data)." },
+        { type: "h2", text: "Who is coming and whether the crew is complete" },
+        { type: "p", text: "In the first minutes the commander needs to know whether there is a driver, an officer and qualified responders. The app shows this live as the answers come in. The same data can go to other screens:" },
+        { type: "ul", items: [
+          "Station board: the address, a map, who is coming and vehicle status, in a TV browser or in the app on a tablet",
+          "Tablet in the vehicle: the route to the incident and the crew, with no retyping of the address",
+          "The firefighter's phone: navigation and a view of who else is on the way",
+        ] },
+        { type: "screens", device: "browser", shots: [
+          { src: "/projects/respondgrid-02-desktop.webp", alt: "RespondGrid: the station board with an active alert, who is coming and vehicle status" },
+        ], caption: "The station board during an alert (demo data, Polish interface)." },
+        { type: "h2", text: "Everyday availability" },
+        { type: "p", text: "What happens before the alert matters just as much. Firefighters register absences, also in advance, and current availability is visible at a glance, so the officers know whether the brigade is able to turn out. A readiness test is a good addition: a clearly marked trial notification that shows who a real alert would not have reached, and why." },
+        { type: "h2", text: "Medical checks, qualifications and equipment under control" },
+        { type: "ul", items: [
+          "A roster with qualifications and the dates of medical checks and training",
+          "A list of vehicles and equipment with inspection dates",
+          "Visible warnings when a deadline is close or has passed",
+          "Export of the equipment list to a spreadsheet or PDF",
+        ] },
+        { type: "screens", device: "phone", shots: [
+          { src: "/projects/respondgrid-04-mobile.webp", alt: "RespondGrid on iPhone: vehicles and equipment with inspection dates" },
+          { src: "/projects/respondgrid-05-mobile.webp", alt: "RespondGrid on iPhone: the map of fire brigades" },
+        ], caption: "Equipment with inspection dates and the map of brigades (demo data)." },
+        { type: "h2", text: "Less paperwork after a call-out" },
+        { type: "p", text: "The system already knows who went, in which vehicle and at what time. It can turn that into an incident record, a call-out history and statistics, leaving people only to check and complete them. Add a bulletin board, and news about meetings and training no longer gets lost in a chat." },
+        { type: "project", id: "respondgrid", text: "RespondGrid combines alerting with a brigade's everyday work: the roster, qualifications, equipment and records. The website has a demo account: a unit panel with invented data where you can click around freely." },
+        { type: "h2", text: "What to keep in mind when choosing an app" },
+        { type: "ul", items: [
+          "An app supplements the siren and official dispatch systems and does not replace them. A notification depends on the network and the phone's settings, so nobody can guarantee it will always arrive",
+          "It should help people set up their phones, because battery saving and missing permissions are the usual reasons notifications fail",
+          "Firefighters' data, especially on medical checks and location, needs clear consent and limited access",
+          "It has to be simple. It will be used by an eighteen-year-old and by a volunteer over sixty, often in a hurry",
+        ] },
+        { type: "h2", text: "A ready-made system or a custom app?" },
+        { type: "p", text: "For a single brigade a ready-made system almost always makes more sense: it works straight away and the running costs are shared by many users. A custom app pays off when an organisation has unusual procedures, must connect to its own systems or needs full control over its data. Examples are industrial fire services, search and rescue groups and larger associations of brigades." },
+        { type: "h2", text: "The same solutions work for businesses" },
+        { type: "p", text: "An alert, a confirmation, a list of available people, a map and inspection deadlines are not needed by fire brigades alone. A similar app can be built for:" },
+        { type: "ul", items: [
+          "Field service and emergency repairs: a report goes to the nearest free technician",
+          "Plant maintenance: a machine failure shows up at once on the phone of the person on duty",
+          "Security companies: a patrol call with confirmation and arrival time",
+          "Companies with fleets and equipment: inspections, staff qualifications and usage history in one place",
+        ] },
+        { type: "p", text: "I am responsible for all of RespondGrid: the design, the portal, the iOS and Android apps, the server and the store releases. If you need a similar system for your organisation or company, describe it in the quote form. I'll suggest where to start and what to leave for later." },
+      ],
+    },
+  },
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
@@ -2155,6 +2288,7 @@ export const postServices: Record<string, string[]> = {
   "ile-kosztuje-utrzymanie-strony-i-aplikacji": ["maintenance", "websites"],
   "mvp-aplikacji-co-zbudowac-na-start": ["webapps", "mobile"],
   "hire-freelance-developer-poland-contract-vat-payments": ["webapps", "maintenance"],
+  "aplikacja-mobilna-dla-strazy-pozarnej": ["mobile", "webapps"],
 };
 
 export function getPostsForService(serviceId: string, limit = 3): BlogPost[] {

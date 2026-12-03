@@ -1,4 +1,6 @@
 import type { Block } from "@/content/blog";
+import { BrowserFrame, PhoneFrame } from "@/components/projects/DeviceFrames";
+import { ProductPromo } from "./ProductPromo";
 
 // Renders a post body (array of blocks) to semantic, styled HTML. We style
 // elements directly instead of relying on a typography plugin.
@@ -46,6 +48,23 @@ export function PostBody({ blocks }: { blocks: Block[] }) {
                 ))}
               </ol>
             );
+          case "screens":
+            return (
+              <div key={i} className="mt-8">
+                <div className="flex justify-center gap-5 rounded-2xl bg-brand/[0.06] p-5 sm:gap-8 sm:p-8">
+                  {block.shots.map((shot) =>
+                    block.device === "phone" ? (
+                      <PhoneFrame key={shot.src} src={shot.src} alt={shot.alt} className="w-full min-w-0 max-w-[13rem]" />
+                    ) : (
+                      <BrowserFrame key={shot.src} src={shot.src} alt={shot.alt} className="w-full min-w-0" />
+                    )
+                  )}
+                </div>
+                <p className="mt-3 text-center text-sm text-muted">{block.caption}</p>
+              </div>
+            );
+          case "project":
+            return <ProductPromo key={i} id={block.id} text={block.text} />;
           default:
             return null;
         }
